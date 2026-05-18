@@ -11,8 +11,13 @@ pipeline {
         stage('Build & Test Backend') {
             steps {
                 dir('backend') {
-                    sh 'npm install'
-                    // sh 'npm test' // Skip test simulation to ensure pipeline finishes cleanly
+                    script {
+                        if (isUnix()) {
+                            sh 'npm install'
+                        } else {
+                            bat 'npm install'
+                        }
+                    }
                 }
             }
         }
@@ -20,16 +25,41 @@ pipeline {
         stage('Build Frontend') {
             steps {
                 dir('frontend') {
-                    sh 'npm install'
-                    sh 'npm run build'
+                    script {
+                        if (isUnix()) {
+                            sh 'npm install'
+                            sh 'npm run build'
+                        } else {
+                            bat 'npm install'
+                            bat 'npm run build'
+                        }
+                    }
                 }
             }
         }
 
         stage('Build Docker Images') {
             steps {
-                sh 'docker compose build'
+                script {
+                    if (isUnix()) {
+                        sh 'docker compose build'
+                    } else {
+                        bat 'docker compose build'
+                    }
+                }
             }
+        }
+    }
+
+    post {
+        always {
+            echo 'Pipeline execution complete.'
+        }
+        success {
+            echo 'ResumeX AI CI/CD Build and Images generated successfully!'
+        }
+        failure {
+            echo 'Build failure detected. Please review logs.'
         }
     }
 }

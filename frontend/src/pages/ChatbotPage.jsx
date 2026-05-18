@@ -90,7 +90,7 @@ const ChatbotPage = () => {
 
         <div className="flex items-center space-x-2 bg-slate-900/60 border border-glass-border px-3 py-1.5 rounded-lg text-xs text-slate-400 font-mono">
           <Terminal size={14} className="text-accent animate-pulse" />
-          <span>SYS_GPT_AGENT: SECURE</span>
+          <span>SYS_GEMINI_AGENT: SECURE</span>
         </div>
       </div>
 
